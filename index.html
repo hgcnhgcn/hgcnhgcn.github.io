@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetAI – Your 3D AI pet that floats on your phone screen</title>
+<meta name="description" content="PetAI puts a 3D AI pet on your Android screen. It floats over your apps, chats about anything, talks out loud, plays 11 mini-games with you and sets reminders. Free on Google Play.">
+<meta name="theme-color" content="#0a1428">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" href="icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PetAI – Your 3D AI pet that floats on your phone screen">
+<meta property="og:description" content="A 3D AI pet that floats over your apps, chats, talks out loud and plays games with you. Free on Google Play, in 11 languages.">
+<meta property="og:image" content="https://hgcnhgcn.github.io/og-1200x630-en.png">
+<meta property="og:url" content="https://hgcnhgcn.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --navy: #0a1428; --navy2: #0c0a20; --card: #111b34; --line: #1f2c52;
+    --text: #eef3ff; --soft: #9fb0d2; --cyan: #2ef2ff; --blue: #1b8ff8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--text); line-height: 1.6; background: var(--navy);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: var(--cyan); }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- top bar ---------- */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(10,20,40,.78); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(46,242,255,.08); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: .2px; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .top nav { display: flex; gap: 22px; align-items: center; }
+  .top nav a { color: var(--soft); text-decoration: none; font-size: 15px; }
+  .top nav a:hover { color: var(--text); }
+  .top nav .btn-sm { color: #04121f; background: var(--cyan); padding: 8px 16px; border-radius: 10px; font-weight: 700; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding: 72px 0 96px; }
+  .hero::before {
+    content: ""; position: absolute; inset: -200px -20% auto; height: 900px; z-index: -1;
+    background:
+      radial-gradient(600px 400px at 75% 35%, rgba(27,143,248,.28), transparent 70%),
+      radial-gradient(500px 360px at 20% 10%, rgba(46,242,255,.12), transparent 70%);
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .pill { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 999px; font-size: 14px; color: var(--cyan); background: rgba(46,242,255,.08); border: 1px solid rgba(46,242,255,.25); }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1.04; letter-spacing: -1.5px; margin: 20px 0 18px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--cyan), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--soft); font-size: 19px; max-width: 32em; margin: 0 0 32px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 14px;
+    font-weight: 800; font-size: 17px; text-decoration: none; color: #04121f;
+    background: linear-gradient(90deg, var(--cyan), #5fd4ff); box-shadow: 0 10px 30px rgba(46,242,255,.25);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(46,242,255,.35); }
+  .btn svg { width: 20px; height: 20px; }
+  .ghost { color: var(--text); text-decoration: none; font-weight: 600; padding: 15px 10px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; color: var(--soft); font-size: 15px; }
+  .facts b { color: var(--text); }
+
+  /* phone mockup: a generic home screen with the pet floating over it */
+  .stage { position: relative; display: flex; justify-content: center; }
+  .phone {
+    position: relative; width: 300px; height: 610px; border-radius: 46px; padding: 12px;
+    background: #05070f; box-shadow: 0 0 0 2px #26345e, 0 40px 80px rgba(0,0,0,.55), 0 0 120px rgba(27,143,248,.25);
+  }
+  .screen {
+    position: relative; height: 100%; border-radius: 36px; overflow: hidden;
+    background: linear-gradient(170deg, #1d3a7a 0%, #16295a 45%, #0d1736 100%);
+  }
+  .status { display: flex; justify-content: space-between; padding: 14px 22px 0; font-size: 12px; color: rgba(255,255,255,.85); font-weight: 600; }
+  .clock { text-align: center; margin-top: 26px; color: #fff; }
+  .clock b { display: block; font-size: 52px; font-weight: 300; line-height: 1; letter-spacing: -1px; }
+  .clock span { font-size: 13px; opacity: .8; }
+  .apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 14px; padding: 36px 24px 0; }
+  .apps i { aspect-ratio: 1; border-radius: 14px; background: rgba(255,255,255,.14); }
+  .apps i:nth-child(3n+1) { background: rgba(46,242,255,.22); }
+  .apps i:nth-child(4n+2) { background: rgba(255,255,255,.22); }
+  .dock { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 70px; border-radius: 24px; background: rgba(255,255,255,.12); display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; padding: 13px 18px; }
+  .dock i { border-radius: 13px; background: rgba(255,255,255,.2); }
+  .floating { position: absolute; right: -58px; top: 175px; width: 250px; animation: bob 4s ease-in-out infinite; filter: drop-shadow(0 18px 18px rgba(0,0,0,.45)); }
+  .bubble {
+    position: absolute; left: -96px; top: 132px; width: 178px; z-index: 2;
+    background: #fff; color: #10182e; font-size: 13.5px; line-height: 1.35; font-weight: 600;
+    padding: 11px 13px; border-radius: 16px 16px 4px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    animation: pop .6s .6s both;
+  }
+  .side { position: absolute; width: 150px; filter: drop-shadow(0 14px 14px rgba(0,0,0,.5)); }
+  .side.l { left: -40px; bottom: -10px; animation: bob 5s .8s ease-in-out infinite; }
+  .side.r { right: -40px; top: -30px; width: 130px; animation: bob 4.6s .3s ease-in-out infinite; }
+  .side.r2 { right: -150px; top: 120px; width: 130px; animation: bob 5.4s .5s ease-in-out infinite; }
+  .side.r3 { right: -55px; top: 330px; width: 135px; animation: bob 4.8s 1.2s ease-in-out infinite; }
+  .side.r4 { right: -175px; bottom: -20px; width: 150px; animation: bob 5.8s .2s ease-in-out infinite; }
+  @media (max-width: 1180px) { .side.r2, .side.r4 { display: none; } }
+  @media (max-width: 900px) { .side.r3 { display: none; } }
+  @keyframes bob {  0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.95) } to { opacity: 1; transform: none } }
+
+  /* ---------- pet strip ---------- */
+  .strip { border-block: 1px solid var(--line); background: rgba(17,27,52,.55); padding: 28px 0; overflow: hidden; }
+  .strip p { text-align: center; margin: 0 0 14px; color: var(--soft); font-size: 15px; }
+  .track { display: flex; gap: 26px; width: max-content; animation: slide 45s linear infinite; }
+  .track img { width: 130px; height: 160px; object-fit: contain; object-position: bottom; color: transparent; font-size: 0; }
+  @keyframes slide { to { transform: translateX(-50%) } }
+
+  /* ---------- sections ---------- */
+  section { padding: 96px 0; }
+  .head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+  .head h2 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -.8px; margin: 0 0 12px; }
+  .head p { color: var(--soft); font-size: 18px; margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: linear-gradient(180deg, #13203e, #0f1830); border: 1px solid var(--line); border-radius: 20px; padding: 26px; transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: rgba(46,242,255,.4); transform: translateY(-3px); }
+  .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: rgba(46,242,255,.1); border: 1px solid rgba(46,242,255,.25); margin-bottom: 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--soft); font-size: 15.5px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .split h2 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -.8px; margin: 14px 0; }
+  .split p { color: var(--soft); font-size: 18px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #04121f; background: var(--cyan); padding: 4px 10px; border-radius: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .chips span { padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14.5px; }
+  .showcase { position: relative; aspect-ratio: 1.15; border-radius: 28px; background: radial-gradient(circle at 50% 60%, rgba(27,143,248,.35), transparent 65%), #0f1830; border: 1px solid var(--line); display: flex; align-items: flex-end; justify-content: center; gap: 0; padding: 0 16px 24px; overflow: hidden; }
+  .showcase { align-items: center; padding: 0; }
+  .showcase .hero-pet { width: 62%; z-index: 1; animation: bob 4.5s ease-in-out infinite; filter: drop-shadow(0 20px 20px rgba(0,0,0,.5)); }
+  .orb { position: absolute; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 28px;
+         background: rgba(17,27,52,.9); border: 1px solid rgba(46,242,255,.35); box-shadow: 0 0 24px rgba(46,242,255,.18); animation: bob 5s ease-in-out infinite; }
+  .orb:nth-of-type(1) { left: 9%;  top: 14%; animation-delay: .2s }
+  .orb:nth-of-type(2) { left: 44%; top: 5%;  animation-delay: 1s }
+  .orb:nth-of-type(3) { right: 9%; top: 14%; animation-delay: .6s }
+  .orb:nth-of-type(4) { left: 5%;  bottom: 18%; animation-delay: 1.4s }
+  .orb:nth-of-type(5) { right: 5%; bottom: 18%; animation-delay: .9s }
+  .orb:nth-of-type(6) { left: 44%; bottom: 4%; animation-delay: 1.8s }
+
+  .plans { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: start; max-width: 940px; margin: 0 auto; }
+  .plan { position: relative; background: linear-gradient(180deg, #13203e, #0f1830); border: 1px solid var(--line); border-radius: 24px; padding: 32px 30px; }
+  .plan.vip { border-color: rgba(46,242,255,.55); box-shadow: 0 0 0 1px rgba(46,242,255,.15), 0 24px 60px rgba(27,143,248,.18); background: linear-gradient(180deg, #152a52, #0f1830); }
+  .plan h3 { margin: 0; font-size: 22px; }
+  .price { font-size: 46px; font-weight: 800; letter-spacing: -1px; margin: 10px 0 2px; }
+  .price small { font-size: 17px; font-weight: 600; color: var(--soft); letter-spacing: 0; }
+  .plan .sub { margin: 0 0 20px; color: var(--soft); font-size: 15px; }
+  .plan .sub b { color: var(--cyan); }
+  .plan ul { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 10px; }
+  .plan li { position: relative; padding-left: 28px; font-size: 15px; color: #d6e0f5; }
+  .plan li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #04121f; background: var(--cyan); }
+  .plan:not(.vip) li::before { background: #2a3a66; color: var(--text); }
+  .ribbon { position: absolute; top: -13px; right: 24px; font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #04121f; background: var(--cyan); padding: 5px 12px; border-radius: 999px; }
+  .btn-outline { display: inline-block; padding: 13px 24px; border-radius: 14px; font-weight: 700; text-decoration: none; color: var(--text); border: 1px solid #3a4b7a; }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+  .fine { max-width: 760px; margin: 26px auto 0; text-align: center; color: var(--soft); font-size: 13.5px; }
+  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
+
+  .story { text-align: center; }
+  .story .box { max-width: 760px; margin: 0 auto; background: linear-gradient(180deg, #13203e, #0f1830); border: 1px solid var(--line); border-radius: 28px; padding: 48px 40px; }
+  .story h2 { font-size: clamp(28px, 3.2vw, 38px); margin: 0 0 14px; letter-spacing: -.6px; }
+  .story p { color: var(--soft); font-size: 18px; margin: 0 0 14px; }
+
+  .final { text-align: center; padding: 40px 0 110px; }
+  .final h2 { font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -1px; margin: 0 0 26px; line-height: 1.08; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--soft); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  footer a { color: var(--soft); }
+  .badges { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .split { grid-template-columns: 1fr; }
+    .hero { padding-top: 40px; }
+    .hero .copy { text-align: center; }
+    .lead { margin-inline: auto; }
+    .cta, .facts { justify-content: center; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .top nav a:not(.btn-sm) { display: none; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .phone { transform: scale(.88); transform-origin: top center; margin-bottom: -70px; }
+    .side.l { left: -10px; } .side.r { right: -6px; }
+    section { padding: 72px 0; }
+    .story .box { padding: 36px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="icon-512.png" alt="">PetAI</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#legends">Living Legends</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#story">Story</a>
+      <a class="btn-sm" href="https://play.google.com/store/apps/details?id=com.mypetai.app">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <span class="pill">🐾 New on Google Play</span>
+        <h1>A <em>3D AI pet</em> that lives on your screen.</h1>
+        <p class="lead">PetAI floats over your home screen and apps. Talk to it, and it talks back out loud. It plays games with you, reminds you of things and keeps you company all day.</p>
+        <div class="cta">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.mypetai.app">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
+            Get it free on Google Play
+          </a>
+          <a class="ghost" href="#features">See what it does ↓</a>
+        </div>
+        <div class="facts"><span><b>200+</b> 3D pets</span><span><b>11</b> mini-games</span><span><b>11</b> languages</span></div>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <img class="side r" src="pets/azure_minotaur.webp" alt="">
+        <div class="phone">
+          <div class="screen">
+            <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+            <div class="clock"><b>9:41</b><span>Tuesday, December 9</span></div>
+            <div class="apps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="dock"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="bubble">Good morning! ☀️ Sunny today. Want a quick game of chess?</div>
+          <img class="floating" src="pets/cyber_tiger_cub.webp" alt="">
+        </div>
+        <img class="side l" src="pets/shark_knight.webp" alt="">
+        <img class="side r2" src="pets/voidcrystal_ravager.webp" alt="">
+        <img class="side r3" src="pets/cyber_frog_guard.webp" alt="">
+        <img class="side r4" src="pets/glacier_brute.webp" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" aria-label="Some of the 3D pets you can collect">
+    <p>Collect 200+ 3D pets across 5 rarities</p>
+    <div class="track">
+      <img src="pets/voidcrystal_ravager.webp" alt="Crystal ravager"><img src="pets/moon_kitty.webp" alt="Moon kitty"><img src="pets/crowned_griffin_knight.webp" alt="Griffin knight"><img src="pets/cyberfang_behemoth.webp" alt="Cyber behemoth"><img src="pets/red_panda.webp" alt="Red panda"><img src="pets/mecha_anubis.webp" alt="Mecha guardian"><img src="pets/skeleton_knight.webp" alt="Skeleton knight"><img src="pets/frostwhisker.webp" alt="Frost yeti"><img src="pets/shark_knight.webp" alt="Shark knight"><img src="pets/lionheart_vanguard.webp" alt="Lion vanguard"><img src="pets/cyber_frog_guard.webp" alt="Cyber frog"><img src="pets/muay_thai_warrior.webp" alt="Fighter"><img src="pets/azure_minotaur.webp" alt="Blue minotaur"><img src="pets/v_murai.webp" alt="Samurai"><img src="pets/obsidian_valkyrie.webp" alt="Obsidian valkyrie"><img src="pets/cute_capybara.webp" alt="Capybara"><img src="pets/glacier_brute.webp" alt="Ice brute"><img src="pets/ironclad_wolf_warden.webp" alt="Wolf warden"><img src="pets/steampunk_hare.webp" alt="Steampunk hare"><img src="pets/iron_wraith.webp" alt="Iron wraith"><img src="pets/neon_sentinel.webp" alt="Neon sentinel"><img src="pets/tiger_ranger.webp" alt="Tiger ranger"><img src="pets/cyber_guardian_bear.webp" alt="Cyber bear"><img src="pets/night_stalker.webp" alt="Night stalker">
+      <img src="pets/voidcrystal_ravager.webp" alt=""><img src="pets/moon_kitty.webp" alt=""><img src="pets/crowned_griffin_knight.webp" alt=""><img src="pets/cyberfang_behemoth.webp" alt=""><img src="pets/red_panda.webp" alt=""><img src="pets/mecha_anubis.webp" alt=""><img src="pets/skeleton_knight.webp" alt=""><img src="pets/frostwhisker.webp" alt=""><img src="pets/shark_knight.webp" alt=""><img src="pets/lionheart_vanguard.webp" alt=""><img src="pets/cyber_frog_guard.webp" alt=""><img src="pets/muay_thai_warrior.webp" alt=""><img src="pets/azure_minotaur.webp" alt=""><img src="pets/v_murai.webp" alt=""><img src="pets/obsidian_valkyrie.webp" alt=""><img src="pets/cute_capybara.webp" alt=""><img src="pets/glacier_brute.webp" alt=""><img src="pets/ironclad_wolf_warden.webp" alt=""><img src="pets/steampunk_hare.webp" alt=""><img src="pets/iron_wraith.webp" alt=""><img src="pets/neon_sentinel.webp" alt=""><img src="pets/tiger_ranger.webp" alt=""><img src="pets/cyber_guardian_bear.webp" alt=""><img src="pets/night_stalker.webp" alt="">
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head">
+        <h2>More than a chatbot. A companion.</h2>
+        <p>Everything happens right on your screen, without opening an app.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ico">💬</div><h3>Talks back</h3><p>Speak or type. Your pet answers out loud, with 12 personalities to choose from.</p></div>
+        <div class="card"><div class="ico">🎮</div><h3>11 mini-games</h3><p>Chess, checkers, sudoku, battleship, solitaire and more. Your pet plays along and reacts to your moves.</p></div>
+        <div class="card"><div class="ico">☀️</div><h3>Morning briefing</h3><p>Weather, news by category and your calendar, ready when you wake up.</p></div>
+        <div class="card"><div class="ico">⏰</div><h3>Everyday help</h3><p>Alarms, reminders, timers, notes and shopping lists. Just ask.</p></div>
+        <div class="card"><div class="ico">🎓</div><h3>12 expert modes <small style="color:var(--cyan)">VIP</small></h3><p>Teacher, chef, fitness coach, travel guide, musician, time traveler and more.</p></div>
+        <div class="card"><div class="ico">👁️</div><h3>Pet Vision <small style="color:var(--cyan)">VIP</small></h3><p>Your pet looks at your screen and comments on what it sees.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="legends" style="padding-top:24px">
+    <div class="wrap split">
+      <div>
+        <span class="tag">VIP</span>
+        <h2>Living Legends</h2>
+        <p>Your pet becomes one of 36 legends: great thinkers, scientists, artists, rulers, classic book characters and gods of myth. Ask about their life, their ideas and their world, and hear the answers out loud.</p>
+        <div class="chips"><span>🏛️ Philosophy</span><span>🔭 Science</span><span>🎨 Art</span><span>👑 History</span><span>📖 Books</span><span>⚡ Mythology</span></div>
+      </div>
+      <div class="showcase" aria-hidden="true">
+        <span class="orb">🏛️</span><span class="orb">🔭</span><span class="orb">🎨</span><span class="orb">👑</span><span class="orb">📖</span><span class="orb">⚡</span>
+        <img class="hero-pet" src="pets/spartan_warrior.webp" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" style="padding-top:24px">
+    <div class="wrap">
+      <div class="head">
+        <h2>Free to start. VIP when you want more.</h2>
+        <p>Download free. Try VIP free for 2 days when you sign in.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <p class="sub">With ads</p>
+          <ul>
+            <li>4 free animated pets that float over your home screen and apps</li>
+            <li>Voice and text chat, answers out loud</li>
+            <li>12 personalities</li>
+            <li>11 mini-games with your pet</li>
+            <li>Morning briefing: weather, news, calendar</li>
+            <li>Alarms, reminders, timers, notes, shopping lists</li>
+            <li>Unlock 3D pets with coins you earn, capsules and the prize wheel (2 spins/day)</li>
+            <li>2 daily messages from your pet</li>
+            <li>On-device AI or your own free AI keys (3 slots)</li>
+            <li>11 languages</li>
+          </ul>
+          <a class="btn-outline" href="https://play.google.com/store/apps/details?id=com.mypetai.app">Download free</a>
+        </div>
+        <div class="plan vip">
+          <span class="ribbon">FULL EXPERIENCE</span>
+          <h3>VIP 👑</h3>
+          <div class="price">$5.99<small>/month</small></div>
+          <p class="sub">or <b>$44.99/year</b> · about $3.75/month · save 37%</p>
+          <ul>
+            <li><b>Everything in Free</b>, plus:</li>
+            <li>12 expert modes: teacher, chef, fitness, friend, travel, barista, gamer, artist, time traveler, musician, parallel universe and Living Legends</li>
+            <li>Pet Vision: your pet sees your screen</li>
+            <li>Own voice for each pet + 3 extra styles (Baby, Villain, Narrator) + fine pitch and speed tuning</li>
+            <li>More complete replies + 5× more AI memory</li>
+            <li>11 AI key slots, used in cascade</li>
+            <li>Mix 2 personalities on the same pet</li>
+            <li>Common, Rare, Epic and Legendary pets already unlocked</li>
+            <li>1 exclusive pet of your choice: switch once a month, yours forever on Annual</li>
+            <li>Decoration mode: up to 3 pets on screen at once</li>
+            <li>4 spins/day, more coins (up to 350/day) and 4 daily messages</li>
+            <li>All 11 mic effects unlocked</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.mypetai.app">Try VIP free for 2 days</a>
+        </div>
+      </div>
+      <p class="fine">US prices shown. Your local price appears in Google Play before you buy. Subscriptions renew automatically and can be cancelled anytime in Google Play. Exclusive pets and coin packs are also available as optional one-time purchases.</p>
+    </div>
+  </section>
+
+  <section id="story" style="padding-top:24px">
+    <div class="wrap story">
+      <div class="box">
+        <h2>Made by one person, in Brazil</h2>
+        <p>PetAI is built by a solo developer from São Paulo, Brazil. It went into closed testing on Google Play in July 2026, and every feature since then came from tester feedback.</p>
+        <p>Tried it? I'd love to hear from you: <a href="mailto:hgcnhgcn@gmail.com">hgcnhgcn@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap">
+      <h2>Your new favorite pet<br>is one tap away.</h2>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.mypetai.app">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
+        Get PetAI free
+      </a>
+      <p style="color:var(--soft);margin-top:14px;font-size:14px">Free with optional VIP · Android 7.0+</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 PetAI · <a href="https://hgcnhgcn.github.io/petai-privacy/">Terms &amp; Privacy</a> · <a href="mailto:hgcnhgcn@gmail.com">Contact</a></div>
+    <div class="badges">
+      <a href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width=120 alt="Fazier badge" /></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
